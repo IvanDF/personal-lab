@@ -119,6 +119,22 @@
       "Eat without distractions."
     ];
 
+    // Parse URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const transparentBg = urlParams.get('bg') === 'transparent';
+    const hideWeek = urlParams.get('week') === 'hide';
+    const hideNumber = urlParams.get('number') === 'hide';
+    const hideNote = urlParams.get('note') === 'hide';
+
+    // Apply transparent background if requested
+    if (transparentBg) {
+      document.body.style.background = 'transparent';
+      const container = document.querySelector('.container');
+      container.style.background = 'transparent';
+      container.style.border = 'none';
+      container.style.boxShadow = 'none';
+    }
+
     function getWeekNumber(date) {
       const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
       const pastDaysOfYear = (date - firstDayOfYear) / 86400000;
@@ -138,8 +154,23 @@
     }
 
     const current = getCurrentRule();
-    document.getElementById('week-label').textContent = `Week ${current.week} · ${current.year}`;
-    document.getElementById('rule-number').textContent = `#${current.number}`;
+    
+    if (hideWeek) {
+      document.getElementById('week-label').style.display = 'none';
+    } else {
+      document.getElementById('week-label').textContent = `Week ${current.week} · ${current.year}`;
+    }
+    
+    if (hideNumber) {
+      document.getElementById('rule-number').style.display = 'none';
+    } else {
+      document.getElementById('rule-number').textContent = `#${current.number}`;
+    }
+    
+    if (hideNote) {
+      document.querySelector('.rule-note').style.display = 'none';
+    }
+    
     document.getElementById('rule-text').textContent = current.rule;
   </script>
 </body>

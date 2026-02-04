@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Tokens Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f7f4;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .subtitle {
+      color: #6b6b6b;
+      margin-bottom: 2rem;
+      font-size: 0.875rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #2c2c2c;
+      border-bottom: 1px solid #e8e6e1;
+      padding-bottom: 0.5rem;
+    }
+
+    .token-group {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .token-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: #f8f7f4;
+      border-radius: 2px;
+    }
+
+    .color-preview {
+      width: 60px;
+      height: 60px;
+      border-radius: 4px;
+      border: 1px solid #e8e6e1;
+      flex-shrink: 0;
+    }
+
+    .token-info {
+      flex: 1;
+    }
+
+    .token-name {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #2c2c2c;
+      margin-bottom: 0.25rem;
+    }
+
+    .token-value {
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: #6b6b6b;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    input[type="color"] {
+      width: 60px;
+      height: 40px;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      font-size: 0.875rem;
+      font-family: inherit;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: 1px solid #2c2c2c;
+      background: #2c2c2c;
+      color: #ffffff;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #1a1a1a;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: #2c2c2c;
+    }
+
+    button.secondary:hover {
+      background: #f8f7f4;
+    }
+
+    .output {
+      background: #1a1a1a;
+      color: #e8e6e1;
+      padding: 1.5rem;
+      border-radius: 2px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e8e6e1;
+      background: transparent;
+      color: #6b6b6b;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .tab.active {
+      background: #2c2c2c;
+      color: #ffffff;
+      border-color: #2c2c2c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1a1a1a;
+      }
+      
+      .container {
+        background: #242424;
+        border-color: #333333;
+      }
+      
+      h1, h2, .token-name {
+        color: #ffffff;
+      }
+      
+      .subtitle, .token-value {
+        color: #999999;
+      }
+      
+      .token-item {
+        background: #1a1a1a;
+      }
+      
+      input[type="text"] {
+        background: #1a1a1a;
+        border-color: #333333;
+        color: #e8e6e1;
+      }
+      
+      .tab {
+        background: #1a1a1a;
+        border-color: #333333;
+      }
+      
+      button.secondary:hover {
+        background: #333333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Design Tokens Generator</h1>
+    <p class="subtitle">Generate CSS/JSON design tokens from your color palette</p>
+
+    <div class="section">
+      <h2>Add Colors</h2>
+      <div class="controls">
+        <input type="color" id="colorPicker" value="#2c2c2c">
+        <input type="text" id="colorName" placeholder="Token name (e.g., primary)">
+        <button onclick="addColor()">Add Color</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Your Palette</h2>
+      <div class="token-group" id="colorList"></div>
+    </div>
+
+    <div class="section">
+      <h2>Export</h2>
+      <div class="tabs">
+        <button class="tab active" data-format="css" onclick="switchFormat('css')">CSS</button>
+        <button class="tab" data-format="json" onclick="switchFormat('json')">JSON</button>
+        <button class="tab" data-format="scss" onclick="switchFormat('scss')">SCSS</button>
+      </div>
+      <div class="output" id="output">/* Add colors to generate tokens */</div>
+      <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+        <button onclick="copyToClipboard()">Copy to Clipboard</button>
+        <button class="secondary" onclick="clearAll()">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let colors = [];
+    let currentFormat = 'css';
+
+    function addColor() {
+      const colorPicker = document.getElementById('colorPicker');
+      const colorName = document.getElementById('colorName');
+      
+      if (!colorName.value.trim()) {
+        alert('Please enter a token name');
+        return;
+      }
+
+      colors.push({
+        name: colorName.value.trim(),
+        value: colorPicker.value
+      });
+
+      colorName.value = '';
+      updateColorList();
+      updateOutput();
+    }
+
+    function removeColor(index) {
+      colors.splice(index, 1);
+      updateColorList();
+      updateOutput();
+    }
+
+    function updateColorList() {
+      const list = document.getElementById('colorList');
+      if (colors.length === 0) {
+        list.innerHTML = '<div style="color: #6b6b6b; text-align: center; padding: 2rem;">No colors added yet</div>';
+        return;
+      }
+
+      list.innerHTML = colors.map((color, index) => `
+        <div class="token-item">
+          <div class="color-preview" style="background: ${color.value}"></div>
+          <div class="token-info">
+            <div class="token-name">${color.name}</div>
+            <div class="token-value">${color.value}</div>
+          </div>
+          <button class="secondary" onclick="removeColor(${index})" style="padding: 0.5rem 1rem;">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function switchFormat(format) {
+      currentFormat = format;
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.format === format);
+      });
+      updateOutput();
+    }
+
+    function updateOutput() {
+      const output = document.getElementById('output');
+      
+      if (colors.length === 0) {
+        output.textContent = '/* Add colors to generate tokens */';
+        return;
+      }
+
+      if (currentFormat === 'css') {
+        output.textContent = `:root {\n${colors.map(c => `  --color-${c.name}: ${c.value};`).join('\n')}\n}`;
+      } else if (currentFormat === 'scss') {
+        output.textContent = colors.map(c => `$color-${c.name}: ${c.value};`).join('\n');
+      } else if (currentFormat === 'json') {
+        const jsonObj = colors.reduce((acc, c) => {
+          acc[c.name] = c.value;
+          return acc;
+        }, {});
+        output.textContent = JSON.stringify({ colors: jsonObj }, null, 2);
+      }
+    }
+
+    function copyToClipboard() {
+      const output = document.getElementById('output');
+      navigator.clipboard.writeText(output.textContent).then(() => {
+        alert('Copied to clipboard!');
+      });
+    }
+
+    function clearAll() {
+      if (confirm('Clear all colors?')) {
+        colors = [];
+        updateColorList();
+        updateOutput();
+      }
+    }
+
+    // Initialize
+    updateColorList();
+  </script>
+</body>
+</html>

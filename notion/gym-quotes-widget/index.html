@@ -17,66 +17,86 @@
   <script>
     const quotes = [
       {
-        text: "Strength loves silence.",
-        language: "en"
+        text: "The only way to do great work is to love what you do.",
+        author: "Steve Jobs"
       },
       {
-        text: "Not today. Every day.",
-        language: "en"
+        text: "Strength does not come from physical capacity. It comes from an indomitable will.",
+        author: "Mahatma Gandhi"
       },
       {
-        text: "Discipline before talent.",
-        language: "en"
+        text: "The resistance that you fight physically in the gym and the resistance that you fight in life can only build a strong character.",
+        author: "Arnold Schwarzenegger"
       },
       {
-        text: "El cuerpo obedece donde la mente manda.",
-        language: "es"
+        text: "Take care of your body. It's the only place you have to live.",
+        author: "Jim Rohn"
       },
       {
-        text: "No excuses. Only results.",
-        language: "en"
+        text: "The last three or four reps is what makes the muscle grow.",
+        author: "Arnold Schwarzenegger"
       },
       {
-        text: "El dolor es temporal. El orgullo es eterno.",
-        language: "es"
+        text: "All progress takes place outside the comfort zone.",
+        author: "Michael John Bobak"
       },
       {
-        text: "Strength through discipline.",
-        language: "en"
+        text: "If something stands between you and your success, move it. Never be denied.",
+        author: "Dwayne Johnson"
       },
       {
-        text: "La mente comanda. El cuerpo ejecuta.",
-        language: "es"
+        text: "The body achieves what the mind believes.",
+        author: "Unknown"
       },
       {
-        text: "Train in silence. Let results speak.",
-        language: "en"
+        text: "Success usually comes to those who are too busy to be looking for it.",
+        author: "Henry David Thoreau"
       },
       {
-        text: "The iron doesn't lie.",
-        language: "en"
+        text: "The only bad workout is the one that didn't happen.",
+        author: "Unknown"
       },
       {
-        text: "Consistency over intensity.",
-        language: "en"
+        text: "Your body can stand almost anything. It's your mind that you have to convince.",
+        author: "Unknown"
       },
       {
-        text: "Respect the process.",
-        language: "en"
+        text: "The pain you feel today will be the strength you feel tomorrow.",
+        author: "Unknown"
       },
       {
-        text: "Suffer now. Conquer later.",
-        language: "en"
+        text: "Discipline is doing what needs to be done, when it needs to be done, even when you don't want to do it.",
+        author: "Unknown"
       },
       {
-        text: "La voluntad antes que la fuerza.",
-        language: "es"
+        text: "The iron never lies to you.",
+        author: "Henry Rollins"
       },
       {
-        text: "Sweat is honesty.",
-        language: "en"
+        text: "Train insane or remain the same.",
+        author: "Unknown"
       }
     ];
+
+    // Parse URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const transparentBg = urlParams.get('bg') === 'transparent';
+    const hideAuthor = urlParams.get('author') === 'hide';
+    const customFontSize = urlParams.get('size');
+
+    // Apply transparent background if requested
+    if (transparentBg) {
+      document.body.style.background = 'transparent';
+      const container = document.querySelector('.container');
+      container.style.background = 'transparent';
+      container.style.border = 'none';
+      container.style.boxShadow = 'none';
+    }
+
+    // Apply custom font size if requested
+    if (customFontSize) {
+      document.getElementById('quote-text').style.fontSize = customFontSize + 'rem';
+    }
 
     function getRandomQuote() {
       const randomIndex = Math.floor(Math.random() * quotes.length);
@@ -90,14 +110,10 @@
       
       quoteText.textContent = quote.text;
       
-      if (quote.author) {
+      if (!hideAuthor && quote.author) {
         quoteMeta.textContent = `— ${quote.author}`;
-      } else if (quote.language) {
-        const langMap = {
-          'es': 'Español',
-          'en': 'English'
-        };
-        quoteMeta.textContent = langMap[quote.language] || '';
+      } else {
+        quoteMeta.textContent = '';
       }
     }
 

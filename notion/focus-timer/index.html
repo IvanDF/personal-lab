@@ -126,7 +126,27 @@
       "Discipline liberates."
     ];
 
-    let timeLeft = 25 * 60;
+    // Parse URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const transparentBg = urlParams.get('bg') === 'transparent';
+    const hidePhrase = urlParams.get('phrase') === 'hide';
+    const customDuration = urlParams.get('duration') || 25;
+
+    // Apply transparent background if requested
+    if (transparentBg) {
+      document.body.style.background = 'transparent';
+      const container = document.querySelector('.container');
+      container.style.background = 'transparent';
+      container.style.border = 'none';
+      container.style.boxShadow = 'none';
+    }
+
+    // Hide phrase if requested
+    if (hidePhrase) {
+      document.getElementById('phrase').style.display = 'none';
+    }
+
+    let timeLeft = customDuration * 60;
     let timerInterval = null;
     let isRunning = false;
 
@@ -164,19 +184,23 @@
 
     function resetTimer() {
       clearInterval(timerInterval);
-      timeLeft = 25 * 60;
+      timeLeft = customDuration * 60;
       isRunning = false;
       startBtn.textContent = 'Start';
       updateDisplay();
       
-      const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
-      phraseEl.textContent = randomPhrase;
+      if (!hidePhrase) {
+        const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+        phraseEl.textContent = randomPhrase;
+      }
     }
 
     startBtn.addEventListener('click', startTimer);
     resetBtn.addEventListener('click', resetTimer);
 
-    phraseEl.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+    if (!hidePhrase) {
+      phraseEl.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+    }
   </script>
 </body>
 </html>

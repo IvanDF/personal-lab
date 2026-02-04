@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Mood Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f7f4;
+      padding: 2rem;
+      line-height: 1.6;
+      transition: background 0.3s;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .subtitle {
+      color: #6b6b6b;
+      font-size: 0.875rem;
+    }
+
+    .mood-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .mood-card {
+      padding: 2rem;
+      background: #ffffff;
+      border: 2px solid #e8e6e1;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .mood-card:hover {
+      border-color: #2c2c2c;
+      transform: translateY(-2px);
+    }
+
+    .mood-card.active {
+      border-color: #2c2c2c;
+      background: #2c2c2c;
+      color: #ffffff;
+    }
+
+    .mood-name {
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .mood-description {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+
+    .palette-section {
+      background: #ffffff;
+      border: 1px solid #e8e6e1;
+      border-radius: 4px;
+      padding: 2rem;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .color-card {
+      text-align: center;
+    }
+
+    .color-swatch {
+      height: 120px;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.05);
+    }
+
+    .color-name {
+      font-weight: 500;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+      color: #2c2c2c;
+    }
+
+    .color-value {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #6b6b6b;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      border: 1px solid #2c2c2c;
+      background: #2c2c2c;
+      color: #ffffff;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #1a1a1a;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: #2c2c2c;
+    }
+
+    button.secondary:hover {
+      background: #f8f7f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1a1a1a;
+      }
+      
+      h1 {
+        color: #ffffff;
+      }
+      
+      .subtitle, .color-value {
+        color: #999999;
+      }
+      
+      .mood-card {
+        background: #242424;
+        border-color: #333333;
+        color: #e8e6e1;
+      }
+      
+      .mood-card.active {
+        background: #e8e6e1;
+        color: #1a1a1a;
+        border-color: #e8e6e1;
+      }
+      
+      .palette-section {
+        background: #242424;
+        border-color: #333333;
+      }
+      
+      .color-name {
+        color: #e8e6e1;
+      }
+      
+      button.secondary {
+        border-color: #e8e6e1;
+        color: #e8e6e1;
+      }
+      
+      button.secondary:hover {
+        background: #333333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Color Mood Generator</h1>
+      <p class="subtitle">Generate color palettes based on psychological moods</p>
+    </header>
+
+    <div class="mood-selector">
+      <div class="mood-card" onclick="selectMood('calm')">
+        <div class="mood-name">Calm</div>
+        <div class="mood-description">Peaceful, balanced, serene</div>
+      </div>
+      <div class="mood-card" onclick="selectMood('energetic')">
+        <div class="mood-name">Energetic</div>
+        <div class="mood-description">Vibrant, dynamic, bold</div>
+      </div>
+      <div class="mood-card" onclick="selectMood('professional')">
+        <div class="mood-name">Professional</div>
+        <div class="mood-description">Trustworthy, clean, corporate</div>
+      </div>
+      <div class="mood-card" onclick="selectMood('nocturnal')">
+        <div class="mood-name">Nocturnal</div>
+        <div class="mood-description">Dark, mysterious, elegant</div>
+      </div>
+      <div class="mood-card" onclick="selectMood('warm')">
+        <div class="mood-name">Warm</div>
+        <div class="mood-description">Inviting, cozy, friendly</div>
+      </div>
+      <div class="mood-card" onclick="selectMood('minimal')">
+        <div class="mood-name">Minimal</div>
+        <div class="mood-description">Simple, refined, timeless</div>
+      </div>
+    </div>
+
+    <div class="palette-section">
+      <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #2c2c2c;">Generated Palette</h2>
+      <p style="font-size: 0.875rem; color: #6b6b6b;">Click on any color to copy to clipboard</p>
+      
+      <div class="palette-grid" id="paletteGrid">
+        <div style="text-align: center; padding: 3rem; grid-column: 1/-1; color: #6b6b6b;">
+          Select a mood to generate palette
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="generateNewPalette()">Generate New</button>
+        <button class="secondary" onclick="exportPalette()">Export CSS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const moodPalettes = {
+      calm: [
+        { name: 'Sky', hue: [180, 220], sat: [40, 60], light: [70, 85] },
+        { name: 'Sage', hue: [80, 120], sat: [25, 40], light: [65, 80] },
+        { name: 'Sand', hue: [30, 50], sat: [20, 35], light: [75, 90] },
+        { name: 'Mist', hue: [200, 240], sat: [10, 25], light: [80, 95] },
+        { name: 'Stone', hue: [0, 30], sat: [5, 15], light: [60, 75] }
+      ],
+      energetic: [
+        { name: 'Crimson', hue: [350, 10], sat: [70, 90], light: [45, 60] },
+        { name: 'Electric', hue: [180, 200], sat: [80, 95], light: [50, 65] },
+        { name: 'Amber', hue: [30, 50], sat: [80, 100], light: [50, 65] },
+        { name: 'Magenta', hue: [300, 330], sat: [75, 90], light: [45, 60] },
+        { name: 'Lime', hue: [70, 90], sat: [70, 85], light: [55, 70] }
+      ],
+      professional: [
+        { name: 'Navy', hue: [210, 230], sat: [50, 70], light: [25, 40] },
+        { name: 'Slate', hue: [200, 220], sat: [10, 25], light: [40, 55] },
+        { name: 'Steel', hue: [190, 210], sat: [15, 30], light: [50, 65] },
+        { name: 'Charcoal', hue: [0, 20], sat: [5, 15], light: [20, 35] },
+        { name: 'Silver', hue: [0, 360], sat: [0, 10], light: [70, 85] }
+      ],
+      nocturnal: [
+        { name: 'Midnight', hue: [220, 260], sat: [30, 50], light: [15, 25] },
+        { name: 'Obsidian', hue: [0, 20], sat: [10, 20], light: [10, 20] },
+        { name: 'Indigo', hue: [240, 270], sat: [40, 60], light: [20, 35] },
+        { name: 'Onyx', hue: [0, 360], sat: [0, 5], light: [15, 25] },
+        { name: 'Deep Purple', hue: [270, 290], sat: [35, 55], light: [25, 40] }
+      ],
+      warm: [
+        { name: 'Terracotta', hue: [10, 30], sat: [55, 75], light: [50, 65] },
+        { name: 'Coral', hue: [0, 20], sat: [60, 80], light: [60, 75] },
+        { name: 'Honey', hue: [40, 55], sat: [65, 85], light: [55, 70] },
+        { name: 'Rust', hue: [15, 35], sat: [50, 70], light: [40, 55] },
+        { name: 'Cream', hue: [40, 60], sat: [30, 50], light: [80, 92] }
+      ],
+      minimal: [
+        { name: 'White', hue: [0, 360], sat: [0, 5], light: [95, 100] },
+        { name: 'Light Gray', hue: [0, 360], sat: [0, 5], light: [85, 95] },
+        { name: 'Gray', hue: [0, 360], sat: [0, 10], light: [50, 65] },
+        { name: 'Dark Gray', hue: [0, 360], sat: [0, 10], light: [25, 40] },
+        { name: 'Black', hue: [0, 360], sat: [0, 5], light: [10, 20] }
+      ]
+    };
+
+    let currentMood = null;
+    let currentPalette = [];
+
+    function selectMood(mood) {
+      currentMood = mood;
+      document.querySelectorAll('.mood-card').forEach(card => {
+        card.classList.remove('active');
+      });
+      event.target.closest('.mood-card').classList.add('active');
+      generateNewPalette();
+    }
+
+    function generateColor(colorDef) {
+      const hue = Math.floor(Math.random() * (colorDef.hue[1] - colorDef.hue[0]) + colorDef.hue[0]);
+      const sat = Math.floor(Math.random() * (colorDef.sat[1] - colorDef.sat[0]) + colorDef.sat[0]);
+      const light = Math.floor(Math.random() * (colorDef.light[1] - colorDef.light[0]) + colorDef.light[0]);
+      return `hsl(${hue}, ${sat}%, ${light}%)`;
+    }
+
+    function hslToHex(hsl) {
+      const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+      const h = parseInt(match[1]) / 360;
+      const s = parseInt(match[2]) / 100;
+      const l = parseInt(match[3]) / 100;
+
+      let r, g, b;
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+
+      const toHex = x => {
+        const hex = Math.round(x * 255).toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+      };
+
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function generateNewPalette() {
+      if (!currentMood) return;
+
+      const palette = moodPalettes[currentMood];
+      currentPalette = palette.map(colorDef => ({
+        name: colorDef.name,
+        hsl: generateColor(colorDef),
+        hex: null
+      }));
+
+      currentPalette.forEach(color => {
+        color.hex = hslToHex(color.hsl);
+      });
+
+      displayPalette();
+    }
+
+    function displayPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = currentPalette.map(color => `
+        <div class="color-card" onclick="copyColor('${color.hex}')">
+          <div class="color-swatch" style="background: ${color.hex}"></div>
+          <div class="color-name">${color.name}</div>
+          <div class="color-value">${color.hex}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyColor(hex) {
+      navigator.clipboard.writeText(hex).then(() => {
+        alert(`Copied ${hex} to clipboard!`);
+      });
+    }
+
+    function exportPalette() {
+      if (currentPalette.length === 0) {
+        alert('Generate a palette first!');
+        return;
+      }
+
+      const css = `:root {\n${currentPalette.map((c, i) => 
+        `  --color-${c.name.toLowerCase().replace(/\s+/g, '-')}: ${c.hex};`
+      ).join('\n')}\n}`;
+
+      navigator.clipboard.writeText(css).then(() => {
+        alert('CSS variables copied to clipboard!');
+      });
+    }
+  </script>
+</body>
+</html>
