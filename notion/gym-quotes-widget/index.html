@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +14,94 @@
     </blockquote>
   </div>
   
-  <script type="module" src="script.js"></script>
+  <script>
+    const quotes = [
+      {
+        text: "Strength loves silence.",
+        language: "en"
+      },
+      {
+        text: "Not today. Every day.",
+        language: "en"
+      },
+      {
+        text: "Discipline before talent.",
+        language: "en"
+      },
+      {
+        text: "El cuerpo obedece donde la mente manda.",
+        language: "es"
+      },
+      {
+        text: "No excuses. Only results.",
+        language: "en"
+      },
+      {
+        text: "El dolor es temporal. El orgullo es eterno.",
+        language: "es"
+      },
+      {
+        text: "Strength through discipline.",
+        language: "en"
+      },
+      {
+        text: "La mente comanda. El cuerpo ejecuta.",
+        language: "es"
+      },
+      {
+        text: "Train in silence. Let results speak.",
+        language: "en"
+      },
+      {
+        text: "The iron doesn't lie.",
+        language: "en"
+      },
+      {
+        text: "Consistency over intensity.",
+        language: "en"
+      },
+      {
+        text: "Respect the process.",
+        language: "en"
+      },
+      {
+        text: "Suffer now. Conquer later.",
+        language: "en"
+      },
+      {
+        text: "La voluntad antes que la fuerza.",
+        language: "es"
+      },
+      {
+        text: "Sweat is honesty.",
+        language: "en"
+      }
+    ];
+
+    function getRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      return quotes[randomIndex];
+    }
+
+    function renderQuote() {
+      const quote = getRandomQuote();
+      const quoteText = document.getElementById('quote-text');
+      const quoteMeta = document.getElementById('quote-meta');
+      
+      quoteText.textContent = quote.text;
+      
+      if (quote.author) {
+        quoteMeta.textContent = `— ${quote.author}`;
+      } else if (quote.language) {
+        const langMap = {
+          'es': 'Español',
+          'en': 'English'
+        };
+        quoteMeta.textContent = langMap[quote.language] || '';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderQuote);
+  </script>
 </body>
 </html>

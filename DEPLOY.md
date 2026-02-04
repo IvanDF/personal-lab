@@ -1,40 +1,40 @@
-# 🚀 Guida: Pubblicare su GitHub Pages
+# 🚀 Guide: Publish on GitHub Pages
 
-## 1. Crea repository su GitHub
+## 1. Create Repository on GitHub
 
 ```bash
-# Sul tuo terminale (già fatto il commit locale)
+# On your terminal (already committed locally)
 cd /Users/idf/Projects/iDF/personal-lab
 ```
 
-Vai su **github.com** e:
-1. Crea nuovo repository chiamato `personal-lab`
-2. **NON** inizializzare con README (ce l'hai già)
-3. Copia l'URL del repository
+Go to **github.com** and:
+1. Create new repository called `personal-lab`
+2. **DO NOT** initialize with README (you already have one)
+3. Copy the repository URL
 
-## 2. Collega e pusha
+## 2. Connect and Push
 
 ```bash
-# Sostituisci [username] con il tuo username GitHub
+# Replace [username] with your GitHub username
 git remote add origin https://github.com/[username]/personal-lab.git
 git branch -M main
 git push -u origin main
 ```
 
-## 3. Attiva GitHub Pages
+## 3. Activate GitHub Pages
 
-1. Vai su **Settings** del repository
-2. Nella barra laterale clicca su **Pages**
-3. In **Source** seleziona:
+1. Go to repository **Settings**
+2. Click on **Pages** in the sidebar
+3. Under **Source** select:
    - Branch: `main`
    - Folder: `/ (root)`
-4. Clicca **Save**
+4. Click **Save**
 
-Aspetta 1-2 minuti per il deploy.
+Wait 1-2 minutes for deployment.
 
-## 4. Ottieni gli URL dei widget
+## 4. Get Widget URLs
 
-I tuoi widget saranno disponibili a:
+Your widgets will be available at:
 
 ```
 https://[username].github.io/personal-lab/notion/gym-quotes-widget/
@@ -42,50 +42,50 @@ https://[username].github.io/personal-lab/notion/focus-timer/
 https://[username].github.io/personal-lab/notion/weekly-rule/
 ```
 
-## 5. Usa in Notion
+## 5. Use in Notion
 
-In una pagina Notion:
-1. Scrivi `/embed`
-2. Incolla l'URL del widget
-3. Premi Invio
-4. Ridimensiona come preferisci
+In a Notion page:
+1. Type `/embed`
+2. Paste the widget URL
+3. Press Enter
+4. Resize as you prefer
 
 ---
 
-## 🔄 Aggiornare i widget
+## 🔄 Update Widgets
 
-Dopo aver modificato i file:
+After modifying files:
 
 ```bash
 cd /Users/idf/Projects/iDF/personal-lab
 git add .
-git commit -m "Aggiorna frasi gym-quotes"
+git commit -m "Update gym-quotes phrases"
 git push
 ```
 
-Le modifiche saranno live in ~1 minuto.
+Changes will be live in ~1 minute.
 
 ---
 
-## 🎨 Personalizzazione rapida
+## 🎨 Quick Customization
 
-### Cambiare le frasi del Gym Quotes
-Modifica: `notion/gym-quotes-widget/quotes.js`
+### Change Gym Quotes
+Edit: `notion/gym-quotes-widget/index.html` (quotes array)
 
-### Cambiare le regole settimanali
-Modifica: `notion/weekly-rule/index.html` (array `rules`)
+### Change Weekly Rules
+Edit: `notion/weekly-rule/index.html` (rules array)
 
-### Cambiare le frasi del Focus Timer
-Modifica: `notion/focus-timer/index.html` (array `phrases`)
+### Change Focus Timer Phrases
+Edit: `notion/focus-timer/index.html` (phrases array)
 
 ---
 
-## ✅ Test locale
+## ✅ Local Testing
 
-Per testare prima di pushare:
+To test before pushing:
 
 ```bash
-# Apri in browser
+# Open in browser
 open notion/gym-quotes-widget/index.html
 open notion/focus-timer/index.html
 open notion/weekly-rule/index.html
@@ -93,6 +93,6 @@ open notion/weekly-rule/index.html
 
 ---
 
-**Tutto pronto. Ora pusha e lavora in silenzio.**
+**All ready. Now push and work in silence.**
 
 *¡Skål!*

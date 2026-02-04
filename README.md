@@ -1,19 +1,19 @@
 # Personal Lab
 
-Laboratorio personale di mini-progetti, widget e strumenti digitali.
+Personal laboratory of mini-projects, widgets and digital tools.
 
-**Filosofia:** Strumenti minimali, eleganti e funzionali. Disciplina prima dell'estetica.
+**Philosophy:** Minimal, elegant and functional tools. Discipline before aesthetics.
 
 ---
 
-## 📂 Struttura
+## 📂 Structure
 
 ```
 personal-lab/
-├── notion/          → Widget per Notion
-├── figma/           → Tool per design e Figma
-├── life/            → Strumenti per abitudini e vita quotidiana
-└── experiments/     → Esperimenti e prototipi
+├── notion/          → Notion widgets
+├── figma/           → Design and Figma tools
+├── life/            → Habit and daily life tools
+└── experiments/     → Experiments and prototypes
 ```
 
 ---
@@ -21,104 +21,104 @@ personal-lab/
 ## 🎯 Notion Widgets
 
 ### Gym Quotes Widget
-Widget motivazionale per la palestra con frasi in italiano, spagnolo e inglese.
+Motivational widget for the gym with quotes in English and Spanish.
 
-**Caratteristiche:**
-- Frase casuale ad ogni caricamento
-- Design Old Money: pulito, serif, elegante
-- 15 frasi curate (no cringe, no emoji)
-- Multilingua: IT / ES / EN
+**Features:**
+- Random quote on each load
+- Old Money design: clean, serif, elegant
+- 15 curated quotes (no cringe, no emoji)
+- Multilingual: EN / ES
 - Dark mode support
 
-**[Apri widget →](notion/gym-quotes-widget/index.html)**
+**[Open widget →](notion/gym-quotes-widget/index.html)**
 
 ---
 
 ### Focus Timer
-Pomodoro timer (25 min) con frasi motivazionali.
+Pomodoro timer (25 min) with motivational phrases.
 
-**Caratteristiche:**
-- Timer 25 minuti
-- Frase diversa ad ogni reset
-- Controlli minimal: Start/Pause/Reset
-- Design pulito e leggibile
+**Features:**
+- 25 minute timer
+- Different phrase on each reset
+- Minimal controls: Start/Pause/Reset
+- Clean and readable design
 
-**[Apri timer →](notion/focus-timer/index.html)**
+**[Open timer →](notion/focus-timer/index.html)**
 
 ---
 
 ### Weekly Rule
-Una regola da seguire per tutta la settimana. Cambia automaticamente ogni lunedì.
+One rule to follow for the entire week. Changes automatically every Monday.
 
-**Caratteristiche:**
-- Regola diversa ogni settimana
-- Rotazione automatica basata sul numero della settimana
-- 12 regole totali
-- Design essenziale
+**Features:**
+- Different rule each week
+- Automatic rotation based on week number
+- 12 total rules
+- Essential design
 
-**[Apri weekly rule →](notion/weekly-rule/index.html)**
+**[Open weekly rule →](notion/weekly-rule/index.html)**
 
 ---
 
-## 🚀 Come usare con Notion
+## 🚀 How to Use with Notion
 
-1. **Pubblica su GitHub Pages:**
-   - Vai su Settings → Pages
-   - Seleziona branch `main` e cartella `/` (root)
-   - Salva
+1. **Publish on GitHub Pages:**
+   - Go to Settings → Pages
+   - Select branch `main` and folder `/` (root)
+   - Save
 
-2. **Ottieni l'URL del widget:**
+2. **Get the widget URL:**
    ```
    https://[username].github.io/personal-lab/notion/[widget-name]/
    ```
 
 3. **Embed in Notion:**
-   - Scrivi `/embed` in una pagina Notion
-   - Incolla l'URL del widget
-   - Regola dimensioni a piacere
+   - Type `/embed` in a Notion page
+   - Paste the widget URL
+   - Resize as desired
 
 ---
 
-## 🛠 Stack Tecnico
+## 🛠 Tech Stack
 
-- **HTML5 + CSS3 + Vanilla JS** (zero framework)
-- **ES6 Modules** per codice modulare
-- **GitHub Pages** per hosting
+- **HTML5 + CSS3 + Vanilla JS** (zero frameworks)
+- **Self-contained** (no external dependencies)
+- **GitHub Pages** for hosting
 - **Responsive & Dark Mode** ready
 
 ---
 
 ## ✨ Design Principles
 
-1. **Minimal:** Niente di superfluo
-2. **Leggibile:** Font classici, spacing generoso
-3. **Funzionale:** Zero animazioni inutili
-4. **Rapido:** Niente librerie esterne
-5. **Elegante:** Old Money aesthetic
+1. **Minimal:** Nothing superfluous
+2. **Readable:** Classic fonts, generous spacing
+3. **Functional:** Zero useless animations
+4. **Fast:** No external libraries
+5. **Elegant:** Old Money aesthetic
 
 ---
 
-## 📝 Personalizzazione
+## 📝 Customization
 
 ### Gym Quotes
-Modifica `quotes.js` per aggiungere/rimuovere frasi:
+Edit the `quotes` array in `index.html` to add/remove quotes:
 
 ```javascript
 {
-  text: "La tua frase qui.",
-  language: "it"
+  text: "Your quote here.",
+  language: "en"
 }
 ```
 
 ### Focus Timer
-Modifica l'array `phrases` in `index.html` per cambiare le frasi.
+Edit the `phrases` array in `index.html` to change phrases.
 
 ### Weekly Rule
-Modifica l'array `rules` in `index.html` per cambiare le regole settimanali.
+Edit the `rules` array in `index.html` to change weekly rules.
 
 ---
 
-## 🎨 Palette
+## 🎨 Color Palette
 
 **Light Mode:**
 - Background: `#f8f7f4`
@@ -134,7 +134,7 @@ Modifica l'array `rules` in `index.html` per cambiare le regole settimanali.
 
 ---
 
-## 🧠 Prossimi Step
+## 🧠 Next Steps
 
 ### Notion
 - [ ] Habit Scoreboard
@@ -155,12 +155,12 @@ Modifica l'array `rules` in `index.html` per cambiare le regole settimanali.
 
 ---
 
-## 📄 Licenza
+## 📄 License
 
-Uso personale. Fai pure fork e modifica come vuoi.
+Personal use. Feel free to fork and modify as you wish.
 
 ---
 
-**Il ferro non mente. E neppure un buon widget.**
+**The iron doesn't lie. Neither does a good widget.**
 
 *¡Skål!*
