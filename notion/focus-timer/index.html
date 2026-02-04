@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Timer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f7f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #ffffff;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      min-width: 320px;
+    }
+
+    .phrase {
+      font-family: 'Georgia', serif;
+      font-size: 1.25rem;
+      color: #2c2c2c;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .timer {
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: #1a1a1a;
+      margin: 2rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      border: 1px solid #2c2c2c;
+      background: transparent;
+      color: #2c2c2c;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #2c2c2c;
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1a1a1a;
+      }
+      
+      .container {
+        background: #242424;
+        border-color: #333333;
+      }
+      
+      .phrase {
+        color: #e8e6e1;
+      }
+      
+      .timer {
+        color: #ffffff;
+      }
+      
+      button {
+        border-color: #e8e6e1;
+        color: #e8e6e1;
+      }
+      
+      button:hover {
+        background: #e8e6e1;
+        color: #242424;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="phrase" id="phrase">Ahora trabajas.</div>
+    <div class="timer" id="timer">25:00</div>
+    <div class="controls">
+      <button id="start">Start</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const phrases = [
+      "Ahora trabajas.",
+      "Silenzio e lavoro.",
+      "Focus is power.",
+      "La disciplina libera."
+    ];
+
+    let timeLeft = 25 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    const timerDisplay = document.getElementById('timer');
+    const startBtn = document.getElementById('start');
+    const resetBtn = document.getElementById('reset');
+    const phraseEl = document.getElementById('phrase');
+
+    function updateDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        startBtn.textContent = 'Start';
+        isRunning = false;
+      } else {
+        timerInterval = setInterval(() => {
+          if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+          } else {
+            clearInterval(timerInterval);
+            startBtn.textContent = 'Start';
+            isRunning = false;
+          }
+        }, 1000);
+        startBtn.textContent = 'Pause';
+        isRunning = true;
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 25 * 60;
+      isRunning = false;
+      startBtn.textContent = 'Start';
+      updateDisplay();
+      
+      const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+      phraseEl.textContent = randomPhrase;
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    resetBtn.addEventListener('click', resetTimer);
+
+    phraseEl.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+  </script>
+</body>
+</html>

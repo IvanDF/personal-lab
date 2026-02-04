@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Rule</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8f7f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 500px;
+      padding: 3rem 2.5rem;
+      background: #ffffff;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .week-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b6b6b;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .rule-number {
+      font-size: 4rem;
+      font-weight: 300;
+      color: #2c2c2c;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+
+    .rule-text {
+      font-family: 'Georgia', serif;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: #1a1a1a;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .rule-note {
+      font-size: 0.875rem;
+      color: #6b6b6b;
+      text-align: center;
+      font-style: italic;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e6e1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1a1a1a;
+      }
+      
+      .container {
+        background: #242424;
+        border-color: #333333;
+      }
+      
+      .week-label {
+        color: #999999;
+      }
+      
+      .rule-number {
+        color: #e8e6e1;
+      }
+      
+      .rule-text {
+        color: #ffffff;
+      }
+      
+      .rule-note {
+        color: #999999;
+        border-top-color: #333333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="week-label" id="week-label">Week 5 · 2026</div>
+    <div class="rule-number" id="rule-number">#1</div>
+    <div class="rule-text" id="rule-text"></div>
+    <div class="rule-note">Una regola. Sette giorni. Nessuna eccezione.</div>
+  </div>
+
+  <script>
+    const rules = [
+      "Non saltare il riscaldamento.",
+      "Dormi almeno 7 ore.",
+      "Nessun telefono prima di colazione.",
+      "Finisci ciò che inizi.",
+      "Leggi 20 pagine ogni giorno.",
+      "Niente social dopo le 21:00.",
+      "Allena la mente prima del corpo.",
+      "Scrivi 3 cose per cui sei grato.",
+      "Cammina 10.000 passi.",
+      "Nessuna scusa. Solo azioni.",
+      "Pratica il silenzio per 10 minuti.",
+      "Mangia senza distrazioni."
+    ];
+
+    function getWeekNumber(date) {
+      const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+      const pastDaysOfYear = (date - firstDayOfYear) / 86400000;
+      return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+    }
+
+    function getCurrentRule() {
+      const now = new Date();
+      const weekNumber = getWeekNumber(now);
+      const ruleIndex = weekNumber % rules.length;
+      return {
+        rule: rules[ruleIndex],
+        number: ruleIndex + 1,
+        week: weekNumber,
+        year: now.getFullYear()
+      };
+    }
+
+    const current = getCurrentRule();
+    document.getElementById('week-label').textContent = `Week ${current.week} · ${current.year}`;
+    document.getElementById('rule-number').textContent = `#${current.number}`;
+    document.getElementById('rule-text').textContent = current.rule;
+  </script>
+</body>
+</html>
